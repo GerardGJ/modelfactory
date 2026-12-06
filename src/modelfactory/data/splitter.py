@@ -6,7 +6,7 @@ from modelfactory.config.config_schemas import SplitConfig
 
 def split_data(cfg_split: SplitConfig, df: DataFrame, target: str, seed: int) -> dict:
     test_split = cfg_split.test_size
-    val_split = cfg_split.validation_size
+    val_split = cfg_split.validation_size / (1 - test_split)
     stratify = cfg_split.stratify
     x = df.drop(columns=target)
     y = df[target]
