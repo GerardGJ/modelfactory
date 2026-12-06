@@ -31,9 +31,9 @@ def split_cfg() -> SplitConfig:
 def test_split_sizes_match_config(df, split_cfg):
     splits = split_data(cfg_split=split_cfg, df=df, target=TARGET, seed=42)
 
-    n_train = len(splits["x_train"])
-    n_val = len(splits["x_val"])
-    n_test = len(splits["x_test"])
+    n_train = len(splits["X_train"])
+    n_val = len(splits["X_val"])
+    n_test = len(splits["X_test"])
 
     assert n_train + n_val + n_test == len(df)
     # validation_size is a fraction of the TOTAL dataset, not of the remainder
